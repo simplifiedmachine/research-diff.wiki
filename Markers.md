@@ -54,6 +54,18 @@ On the 8k split, batch 32 reaches 87.4\% … \cite{keskar2017large}.
 
 The citations of the claim's paragraph become its sources.
 
+## In experiment trackers
+
+Tag a run with the experiment's id and it becomes one of its results, with the run's last value of each metric:
+
+| Tracker | Tag |
+|---|---|
+| MLflow (local `mlruns/` store) | the tag or param `research-diff.experiment` (or `research_id`): `mlflow.set_tag("research-diff.experiment", "E1")` |
+| W&B (local `wandb/` folders) | `research_id` in the run's config: `wandb.init(config={"research_id": "E1"})` |
+
+`research-diff sync` writes them to `research/runs.json` (commit it). The result's id is the experiment, the tracker
+and the run, e.g. `E1.mlflow.abcdef12`.
+
 ## Warnings
 
 - a claim that relies on nothing, or on a refuted hypothesis;
