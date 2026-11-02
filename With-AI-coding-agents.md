@@ -1,7 +1,7 @@
 # With AI coding agents
 
 ```sh
-pipx install git+https://github.com/simplifiedmachine/research-diff
+pipx install research-diff
 pipx inject research-diff mcp
 research-diff setup claude          # --scope project or local for one repository; --undo removes it all
 research-diff watch                 # http://127.0.0.1:8766/
