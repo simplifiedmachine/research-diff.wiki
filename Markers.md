@@ -24,6 +24,7 @@ belong to it:
 | `status: supported` | `open`, `supported`, `refuted`, `running` … (supported gets a blue band, refuted a dashed box) |
 | `metrics: acc=0.91, loss=0.3` | a result's numbers |
 | `sources: smith2020` | sources by key |
+| `expects: E1.results acc > 0.85` | on a claim: the number it stands on (`>`, `>=`, `<`, `<=`, `==`); a warning when a result stops meeting it |
 
 ## In experiment configs
 
@@ -69,6 +70,7 @@ and the run, e.g. `E1.mlflow.abcdef12`.
 ## Warnings
 
 - a claim that relies on nothing, or on a refuted hypothesis;
+- a claim whose `expects:` a result no longer meets, or names a number that does not exist;
 - an open hypothesis that no experiment tests;
 - an experiment that tests no hypothesis;
 - a link to an id defined nowhere;
